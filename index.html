@@ -24,20 +24,22 @@
   </header>
 
   <main>
-    <section id="portrait" aria-labelledby="name">
-      <div>
-        <p class="salute">Позвольте представиться</p>
-        <h1 id="name">Викторъ</h1>
-        <p class="motto">Продаю акции, людей, бананы.<br>Шучу, не бананы.</p>
-        <div class="portrait-rule" aria-hidden="true"><span></span></div>
-      </div>
-      <div class="frame">
-        <div class="oval">
-          <img src="assets/viktor.jpg" width="2160" height="1440"
-            alt="Виктор в цилиндре и чёрном пальто у кирпичной стены">
+    <div class="stage">
+      <section id="portrait" aria-labelledby="name">
+        <div class="intro">
+          <p class="salute">Позвольте представиться</p>
+          <h1 id="name">Викторъ</h1>
+          <p class="motto">Продаю акции, людей, бананы.<br>Шучу, не бананы.</p>
+          <div class="portrait-rule" aria-hidden="true"><span></span></div>
         </div>
-      </div>
-    </section>
+        <div class="frame">
+          <div class="oval">
+            <img src="assets/viktor.jpg" width="2160" height="1440"
+              alt="Виктор в цилиндре и чёрном пальто у кирпичной стены">
+          </div>
+        </div>
+      </section>
+    </div>
 
     <section id="about" aria-labelledby="about-title">
       <h2 class="section-title" id="about-title">О себе</h2>
@@ -109,7 +111,7 @@
           <li><a href="https://github.com/MeatGrinder161" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
         </ul>
       </address>
-      <span class="footer-seal" aria-hidden="true">В</span>
+      <button class="footer-seal" aria-label="Открыть накладную" aria-haspopup="dialog" aria-controls="invoice">В</button>
     </div>
     <span id="page-end" aria-hidden="true"></span>
   </footer>
@@ -169,6 +171,51 @@
     </div>
   </dialog>
 
+  <dialog id="invoice" class="invoice" aria-labelledby="invoice-title">
+    <article>
+      <form method="dialog"><button aria-label="Закрыть накладную">×</button></form>
+      <div class="bill-head">
+        <div class="merchant">Торговый домъ<b>«Домик у Виктора»</b>С.-Петербург</div>
+        <div>
+          <h2 id="invoice-title">Накладная <span>№ 0187</span></h2>
+          <time datetime="1897-12-17">17 декабря 1897 г.</time>
+        </div>
+      </div>
+      <p class="consignee">Кому <i>г-ну Ивану Заподло</i></p>
+      <table>
+        <thead>
+          <tr><th rowspan="2">Наименование товара</th><th rowspan="2">Ящиков</th><th colspan="2">Сумма</th></tr>
+          <tr><th>руб.</th><th>коп.</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><s>Бананы</s> <i>Бокалы для вина</i></td><td>12</td><td>36</td><td>—</td></tr>
+          <tr><td>Укупорка и подвоз</td><td>—</td><td>4</td><td>—</td></tr>
+        </tbody>
+        <tfoot><tr><th colspan="2">Итого</th><td>40</td><td>—</td></tr></tfoot>
+      </table>
+      <p>Всего на сумму <i>сорок рублей ровно</i></p>
+      <div class="delivery">
+        <p>Извозчику. <i>Доставить до рассвета. Въезд со двора. Если спросят, что в ящиках, — бокалы.</i></p>
+        <svg viewBox="0 0 242 54" role="img" aria-label="Тупая фрукта">
+          <path d="M4 13Q10 5 38 8L44 5M24 8L12 36M30 20Q19 47 40 20C28 61 10 54 28 40L46 24L41 34Q58 8 52 26Q47 40 60 26C72 10 77 19 63 31Q51 38 72 19Q62 44 82 22Q77 34 88 27Q75 29 92 19L85 33Q91 32 98 26M125 6L109 49M119 22C115 12 99 40 115 31C133 17 130 14 119 28Q118 37 135 20L122 49M132 26Q152 9 141 26Q131 39 150 22Q145 43 161 18Q145 60 133 50Q130 46 167 24L163 34L171 17M167 26Q172 26 181 17M168 25Q170 40 185 21L181 34Q202 6 192 32Q212 7 202 31Q202 37 214 23C228 11 222 26 212 31Q203 35 223 18Q211 43 237 22"/>
+        </svg>
+      </div>
+      <div class="signatures">
+        <div>Отпустил
+          <svg viewBox="0 0 160 50" role="img" aria-label="Подпись Виктора">
+            <path d="M12 38Q19 54 33 8Q16 32 22 17C30 0 72 3 35 23C70 6 36 51 24 37Q21 31 54 24L47 34Q48 39 61 23C51 49 75 15 75 21L66 34Q80 13 83 21L76 32Q102 5 88 30Q95 37 109 18C97 36 93 26 112 22Q124 13 115 24L96 46Q117 15 126 22Q122 33 109 30L148 16M8 45Q79 28 142 33"/>
+          </svg>
+        </div>
+        <div>Принял
+          <svg viewBox="0 0 160 50" role="img" aria-label="Подпись Ивана Заподло">
+            <path d="M9 29Q27 -4 25 12L14 38Q25 37 44 6L30 37L43 32M48 18C56 2 88 1 57 21C90 11 47 49 42 39Q38 32 70 24Q86 11 69 30Q63 37 78 21Q69 44 91 19L84 30Q104 8 95 27Q100 30 108 17Q99 32 113 23Q130 8 116 25Q126 38 132 18C120 14 114 48 78 43Q69 35 151 25"/>
+          </svg>
+        </div>
+        <span class="stamp">Склад № 2<br>Отпущено</span>
+      </div>
+    </article>
+  </dialog>
+
   <script>
     const pageEnd = document.querySelector('#page-end');
     const back = document.querySelector('.back');
@@ -179,10 +226,10 @@
 
     observer.observe(pageEnd);
 
-    for (const card of document.querySelectorAll('.project-card')) {
-      const dialog = document.getElementById(card.getAttribute('aria-controls'));
+    for (const button of document.querySelectorAll('button[aria-controls]')) {
+      const dialog = document.getElementById(button.getAttribute('aria-controls'));
 
-      card.addEventListener('click', () => dialog.showModal());
+      button.addEventListener('click', () => dialog.showModal());
       dialog.addEventListener('click', event => {
         if (event.target === dialog) dialog.close();
       });
