@@ -10,15 +10,17 @@
 </head>
 <body id="top">
   <header>
-    <a class="brand" href="#top" aria-label="Виктор — к началу">
-      <span class="initial" aria-hidden="true">В.</span>
-      <span>Визитная карточка</span>
-    </a>
-    <nav aria-label="Разделы страницы">
-      <a href="#portrait">Портрет</a>
-      <a href="#about">О себе</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Виктор — к началу">
+        <span class="brand-mark" aria-hidden="true">В</span>
+        <span>Викторъ</span>
+      </a>
+      <nav aria-label="Разделы страницы">
+        <a href="#about">Заметки</a>
+        <a href="#projects">Проекты</a>
+        <a href="#contacts">Написать</a>
+      </nav>
+    </div>
   </header>
 
   <main>
@@ -27,8 +29,7 @@
         <p class="salute">Позвольте представиться</p>
         <h1 id="name">Викторъ</h1>
         <p class="motto">Продаю акции, людей, бананы.<br>Шучу, не бананы.</p>
-        <div class="ornament" aria-hidden="true">❦</div>
-        <blockquote>Всё сущее в творении, о чём я не знаю, существует без моего на то согласия...</blockquote>
+        <div class="portrait-rule" aria-hidden="true"><span></span></div>
       </div>
       <div class="frame">
         <div class="oval">
@@ -39,7 +40,7 @@
     </section>
 
     <section id="about" aria-labelledby="about-title">
-      <h2 id="about-title">О себе</h2>
+      <h2 class="section-title" id="about-title">О себе</h2>
       <figure>
         <img src="assets/guitar.png" width="640" height="640"
           alt="Виктор с акустической гитарой на набережной">
@@ -69,12 +70,123 @@
         </li>
       </ul>
     </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">Проекты</h2>
+      <div class="project-grid">
+        <button class="project-card" type="button" aria-haspopup="dialog" aria-controls="pereplet-project">
+          <img src="assets/project-pereplet.png" width="1200" height="750" alt="" loading="lazy">
+          <span class="project-caption">
+            <span class="project-title">Переплёт</span>
+            <span class="project-summary">Каталог и поиск книг</span>
+            <span class="project-open" aria-hidden="true">↗</span>
+          </span>
+        </button>
+        <button class="project-card" type="button" aria-haspopup="dialog" aria-controls="carsharing-project">
+          <img src="assets/project-carsharing.png" width="1200" height="750" alt="" loading="lazy">
+          <span class="project-caption">
+            <span class="project-title">Каршеринг</span>
+            <span class="project-summary">Учёт автомобилей и оформление аренды</span>
+            <span class="project-open" aria-hidden="true">↗</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <aside class="closing-quote" aria-label="Цитата">
+      <div class="ornament" aria-hidden="true">❦</div>
+      <blockquote>Всё сущее в творении, о чём я не знаю, существует без моего на то согласия...</blockquote>
+    </aside>
   </main>
 
   <footer id="contacts">
-    <h2>Контакты</h2>
-    <a class="contact-link" href="https://github.com/MeatGrinder161">GitHub · MeatGrinder161 <span aria-hidden="true">↗</span></a>
-    <a class="back" href="#top">Наверх <span aria-hidden="true">↑</span></a>
+    <div class="footer-inner">
+      <h2>Для связи</h2>
+      <address>
+        <a class="footer-email" href="mailto:viktorsafonov2007@gmail.com" target="_blank" rel="noopener">viktorsafonov2007@gmail.com</a>
+        <ul class="footer-social">
+          <li><a href="https://t.me/Century19th" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/MeatGrinder161" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </address>
+      <span class="footer-seal" aria-hidden="true">В</span>
+    </div>
+    <span id="page-end" aria-hidden="true"></span>
   </footer>
+  <a class="back" href="#top" inert>Наверх</a>
+
+  <dialog class="project-dialog" id="pereplet-project" aria-labelledby="pereplet-title">
+    <div class="project-content">
+      <form method="dialog">
+        <button class="project-close" type="submit" aria-label="Закрыть" autofocus>×</button>
+      </form>
+      <h2 id="pereplet-title">Переплёт</h2>
+      <p class="project-meta"><time datetime="2026-11">Ноябрь 2026</time> · React, CSS, Open Library API</p>
+      <div class="project-body">
+        <img src="assets/project-pereplet.png" width="1200" height="750"
+          alt="Экран каталога «Переплёт» с поиском и карточками книг" loading="lazy">
+        <div class="project-facts">
+          <h3>Задача</h3>
+          <p>Сделать веб-каталог, где можно найти книгу по названию, посмотреть автора и открыть описание.</p>
+          <h3>Что в демоверсии</h3>
+          <p>Поиск по названию, случайная книжная полка и отдельная карточка книги. Каталог запрашивает у Open Library обложки, авторов, год первого издания и оценки, когда они доступны.</p>
+          <h3>Чем могу помочь</h3>
+          <p>Собрать интерфейс каталога, подключить открытый API и опубликовать веб-демо.</p>
+        </div>
+      </div>
+      <div class="project-links">
+        <a href="https://meatgrinder161.github.io/pereplet-demo/catalog.html" target="_blank" rel="noopener noreferrer">Открыть демо <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/MeatGrinder161/pereplet-demo" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="project-dialog" id="carsharing-project" aria-labelledby="carsharing-title">
+    <div class="project-content">
+      <form method="dialog">
+        <button class="project-close" type="submit" aria-label="Закрыть" autofocus>×</button>
+      </form>
+      <h2 id="carsharing-title">Каршеринг</h2>
+      <p class="project-meta"><time datetime="2026-04">Апрель 2026</time> · C#, .NET 8, WPF, SQLite</p>
+      <div class="project-body">
+        <figure>
+          <img src="assets/project-carsharing.png" width="1200" height="750"
+            alt="Рабочее окно кассира со списком машин, ставками и статусами" loading="lazy">
+          <figcaption>Окно кассира на тестовых данных</figcaption>
+        </figure>
+        <div class="project-facts">
+          <h3>Задача</h3>
+          <p>Собрать настольное приложение для пункта аренды автомобилей с отдельными окнами кассира и администратора.</p>
+          <h3>Что в приложении</h3>
+          <p>Поиск машин и проверка доступности, выбор клиента и времени аренды, расчёт стоимости по почасовой ставке. Администратор редактирует карточки автомобилей и сотрудников.</p>
+          <h3>Чем могу помочь</h3>
+          <p>Сделать интерфейс учёта для Windows, связать формы с SQLite и добавить расчёт по правилам заказа.</p>
+        </div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/MeatGrinder161/CarsheringApp" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const pageEnd = document.querySelector('#page-end');
+    const back = document.querySelector('.back');
+
+    const observer = new IntersectionObserver(([entry]) => {
+      back.inert = !entry.isIntersecting;
+    });
+
+    observer.observe(pageEnd);
+
+    for (const card of document.querySelectorAll('.project-card')) {
+      const dialog = document.getElementById(card.getAttribute('aria-controls'));
+
+      card.addEventListener('click', () => dialog.showModal());
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog) dialog.close();
+      });
+    }
+  </script>
 </body>
 </html>
