@@ -76,6 +76,14 @@
     <section id="projects" aria-labelledby="projects-title">
       <h2 class="section-title" id="projects-title">Проекты</h2>
       <div class="project-grid">
+        <button class="project-card" type="button" aria-haspopup="dialog" aria-controls="mir-project">
+          <img src="assets/project-mir-main.png" width="1200" height="750" alt="" loading="lazy">
+          <span class="project-caption">
+            <span class="project-title">Кинотеатр «Миръ»</span>
+            <span class="project-summary">Афиша и бронирование мест</span>
+            <span class="project-open" aria-hidden="true">↗</span>
+          </span>
+        </button>
         <button class="project-card" type="button" aria-haspopup="dialog" aria-controls="pereplet-project">
           <img src="assets/project-pereplet.png" width="1200" height="750" alt="" loading="lazy">
           <span class="project-caption">
@@ -88,7 +96,7 @@
           <img src="assets/project-carsharing.png" width="1200" height="750" alt="" loading="lazy">
           <span class="project-caption">
             <span class="project-title">Каршеринг</span>
-            <span class="project-summary">Учёт автомобилей и оформление аренды</span>
+            <span class="project-summary">Учёт машин и аренды</span>
             <span class="project-open" aria-hidden="true">↗</span>
           </span>
         </button>
@@ -116,6 +124,37 @@
     <span id="page-end" aria-hidden="true"></span>
   </footer>
   <a class="back" href="#top" inert>Наверх</a>
+
+  <dialog class="project-dialog" id="mir-project" aria-labelledby="mir-title">
+    <div class="project-content">
+      <form method="dialog">
+        <button class="project-close" type="submit" aria-label="Закрыть" autofocus>×</button>
+      </form>
+      <h2 id="mir-title">Кинотеатр «Миръ»</h2>
+      <p class="project-meta"><time datetime="2026-12">Декабрь 2026</time> · React, C#, ASP.NET Core, SQLite</p>
+      <div class="project-body">
+        <div class="cinema" role="group" aria-label="Экраны кинотеатра">
+          <input type="radio" name="screen" id="cinema-list" checked>
+          <label for="cinema-list">Афиша</label>
+          <img src="assets/project-mir-main.png" width="1200" height="750" alt="Афиша кинотеатра с плакатами шести фильмов" loading="lazy">
+          <input type="radio" name="screen" id="cinema-hall">
+          <label for="cinema-hall">Выбор мест</label>
+          <img src="assets/project-mir-seats.png" width="1200" height="750" alt="Схема зала и заказ двух мест в шестом ряду" loading="lazy">
+        </div>
+        <div class="project-facts">
+          <h3>Задача</h3>
+          <p>Дать зрителю возможность забронировать места без регистрации, а кассиру — найти заказ по коду или телефону.</p>
+          <h3>Как это работает</h3>
+          <p>Зритель выбирает сеанс и до пяти мест на схеме зала. Если двое одновременно выберут одно кресло, сервер подтвердит только одну бронь. После отмены место снова доступно.</p>
+          <h3>Чем могу помочь</h3>
+          <p>Сделать запись на мероприятия, настроить проверку свободных мест и собрать кабинет для работы с расписанием и заказами.</p>
+        </div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/MeatGrinder161/kinoafisha" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </dialog>
 
   <dialog class="project-dialog" id="pereplet-project" aria-labelledby="pereplet-title">
     <div class="project-content">

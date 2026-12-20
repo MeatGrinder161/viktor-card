@@ -405,7 +405,7 @@ blockquote {
 }
 
 #projects {
-  max-width: 64rem;
+  max-width: 70rem;
   margin-inline: auto;
   padding-block: clamp(3rem, 6vw, 6rem) clamp(2.4rem, 6vw, 4.5rem);
   gap: clamp(1.25rem, 3.2vw, 2.5rem);
@@ -413,12 +413,13 @@ blockquote {
 
 .project-grid, .project-body {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.9rem, 2.7vw, 1.65rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.9rem, 2vw, 1.4rem);
 }
 
 .project-card {
   display: grid;
+  grid-template-rows: auto 1fr;
   width: 100%;
   padding: 0.55rem;
   border: 1px solid var(--line);
@@ -445,6 +446,7 @@ blockquote {
 
 .project-caption {
   display: grid;
+  align-content: start;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 0.2rem 0.6rem;
@@ -544,6 +546,41 @@ dialog::backdrop {
 .project-body {
   grid-template-columns: 1.25fr 1fr;
   align-items: start;
+}
+
+.cinema {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
+}
+
+.cinema input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+}
+
+.cinema label {
+  padding-block: 0.4rem;
+  cursor: pointer;
+}
+
+.cinema input:checked + label, .cinema label:hover {
+  color: var(--gold);
+  border-bottom: 1px solid;
+}
+
+.cinema input:focus-visible + label {
+  outline: 1px solid var(--gold);
+}
+
+.cinema img {
+  order: -1;
+}
+
+.cinema input:not(:checked) + label + img {
+  display: none;
 }
 
 .project-body figcaption {
@@ -740,7 +777,31 @@ address a {
   }
 }
 
+@media (min-width: 801px) and (max-width: 1180px), (max-width: 425px) {
+  .project-title {
+    font-size: 1.55rem;
+  }
+
+  .project-caption {
+    padding-inline: 0.2rem;
+  }
+
+  .project-open {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+}
+
 @media (max-width: 800px) {
+  .project-grid, .project-body {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid {
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
   #portrait {
     min-height: auto;
   }
@@ -799,10 +860,6 @@ address a {
   nav {
     gap: clamp(0.55rem, 2vw, 1.2rem);
     font-size: 0.93rem;
-  }
-
-  .project-grid, .project-body {
-    grid-template-columns: 1fr;
   }
 
   .stage::before, .stage::after {
